@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logarithmic Decrement Method - Complete Theory & Experiment</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.2em;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 3px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .theory-section {
+            padding: 40px;
+        }
+        
+        .theory-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin: 30px 0 20px 0;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .theory-section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        
+        .theory-section h4 {
+            color: #333;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .theory-section p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        .equation-block {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        .derivation-step {
+            background: #fff9e6;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .key-result {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 3px solid #667eea;
+        }
+        
+        .key-result h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .diagram {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .diagram img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .note strong {
+            color: #2196f3;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .panel {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        #dataTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        #dataTable th, #dataTable td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        #dataTable th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        #dataTable tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .results h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        
+        .result-label {
+            color: #667eea;
+        }
+        
+        .result-value {
+            color: #333;
+        }
+        
+        #plotContainer {
+            height: 400px;
+            margin-top: 20px;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .theory-panel {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .theory-panel h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Damped Harmonic Motion</h1>
+            <p>Logarithmic Decrement Method for U-Tube Manometer Analysis</p>
+        </header>
+        
+        <nav>
+            <a href="#intro">Introduction</a>
+            <a href="#theory">Theory</a>
+            <a href="#derivation">Derivation</a>
+            <a href="#log-dec">Logarithmic Decrement</a>
+            <a href="#utube">U-Tube Analysis</a>
+            <a href="#experiment">Experiment</a>
+        </nav>
+        
+        <div class="theory-section">
+            <h2 id="intro">1. Introduction to Damped Oscillations</h2>
+            
+            <p>When a U-tube manometer containing liquid (such as mercury) is disturbed from equilibrium, the liquid column oscillates back and forth. However, unlike an ideal harmonic oscillator, the amplitude of oscillation gradually decreases over time due to <strong>damping forces</strong>—primarily viscous friction between the liquid and the tube walls.</p>
+            
+            <p>This phenomenon is an excellent example of <strong>damped harmonic motion</strong>, where energy is continuously dissipated from the system. Understanding damping is crucial in many applications:</p>
+            
+            <ul>
+                <li>Shock absorbers in vehicles</li>
+                <li>Seismometers for earthquake detection</li>
+                <li>Building stabilization systems</li>
+                <li>Precision measurement instruments</li>
+                <li>Mechanical and electrical resonance systems</li>
+            </ul>
+            
+            <p>The <strong>logarithmic decrement method</strong> provides a quantitative technique to measure the damping characteristics of such systems by analyzing how the amplitude decreases over successive oscillations.</p>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="theory">2. Theoretical Foundation</h2>
+            
+            <h3>2.1 Forces in a Damped System</h3>
+            
+            <p>Consider a mass \(m\) attached to a spring with spring constant \(k\), oscillating in a medium that provides a damping force. The forces acting on the mass are:</p>
+            
+            <ol>
+                <li><strong>Restoring Force:</strong> \(F_{\text{spring}} = -kx\) (Hooke's law)</li>
+                <li><strong>Damping Force:</strong> \(F_{\text{damping}} = -b\frac{dx}{dt}\) (proportional to velocity)</li>
+            </ol>
+            
+            <p>where \(b\) is the damping constant and \(x\) is the displacement from equilibrium.</p>
+            
+            <div class="equation-block">
+                <p><strong>Newton's Second Law gives:</strong></p>
+                $$m\frac{d^2x}{dt^2} = -kx - b\frac{dx}{dt}$$
+            </div>
+            
+            <p>Rearranging this differential equation:</p>
+            
+            <div class="equation-block">
+                $$m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = 0$$
+            </div>
+            
+            <p>Dividing through by \(m\):</p>
+            
+            <div class="equation-block">
+                $$\frac{d^2x}{dt^2} + \frac{b}{m}\frac{dx}{dt} + \frac{k}{m}x = 0$$
+            </div>
+            
+            <h3>2.2 Standard Form and Key Parameters</h3>
+            
+            <p>We define two fundamental parameters:</p>
+            
+            <div class="key-result">
+                <h4>Natural Angular Frequency (undamped):</h4>
+                $$\omega_0 = \sqrt{\frac{k}{m}}$$
+                <p>This is the frequency at which the system would oscillate with no damping.</p>
+            </div>
+            
+            <div class="key-result">
+                <h4>Damping Coefficient:</h4>
+                $$\gamma = \frac{b}{2m}$$
+                <p>This characterizes the rate of energy dissipation in the system.</p>
+            </div>
+            
+            <p>The differential equation becomes:</p>
+            
+            <div class="equation-block">
+                $$\frac{d^2x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = 0$$
+            </div>
+            
+            <div class="note">
+                <strong>Note:</strong> This is a second-order linear homogeneous differential equation with constant coefficients. Its solution depends critically on the relationship between \(\gamma\) and \(\omega_0\).
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="derivation">3. Complete Mathematical Derivation</h2>
+            
+            <h3>3.1 Solving the Differential Equation</h3>
+            
+            <p>We seek solutions of the form \(x(t) = e^{\lambda t}\), where \(\lambda\) is a constant to be determined.</p>
+            
+            <div class="derivation-step">
+                <p><strong>Step 1:</strong> Substitute \(x = e^{\lambda t}\) into the differential equation.</p>
+                <p>First derivative: \(\frac{dx}{dt} = \lambda e^{\lambda t}\)</p>
+                <p>Second derivative: \(\frac{d^2x}{dt^2} = \lambda^2 e^{\lambda t}\)</p>
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Step 2:</strong> Substituting into the differential equation:</p>
+                $$\lambda^2 e^{\lambda t} + 2\gamma\lambda e^{\lambda t} + \omega_0^2 e^{\lambda t} = 0$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Step 3:</strong> Factor out \(e^{\lambda t}\) (which is never zero):</p>
+                $$\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$$
+                <p>This is called the <strong>characteristic equation</strong>.</p>
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Step 4:</strong> Solve using the quadratic formula:</p>
+                $$\lambda = \frac{-2\gamma \pm \sqrt{4\gamma^2 - 4\omega_0^2}}{2}$$
+                $$\lambda = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$$
+            </div>
+            
+            <h3>3.2 Three Cases of Damping</h3>
+            
+            <p>The nature of the solution depends on the discriminant \(\gamma^2 - \omega_0^2\):</p>
+            
+            <div class="key-result">
+                <h4>Case 1: Underdamped (\(\gamma < \omega_0\))</h4>
+                <p>The discriminant is negative, giving complex roots:</p>
+                $$\lambda = -\gamma \pm i\sqrt{\omega_0^2 - \gamma^2} = -\gamma \pm i\omega^*$$
+                <p>where the <strong>damped angular frequency</strong> is:</p>
+                $$\omega^* = \sqrt{\omega_0^2 - \gamma^2}$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>General solution for underdamped case:</strong></p>
+                $$x(t) = e^{-\gamma t}(C_1 e^{i\omega^* t} + C_2 e^{-i\omega^* t})$$
+                <p>Using Euler's formula: \(e^{i\theta} = \cos\theta + i\sin\theta\)</p>
+                $$x(t) = e^{-\gamma t}(A\cos(\omega^* t) + B\sin(\omega^* t))$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Alternative form using phase angle:</strong></p>
+                $$x(t) = A_0 e^{-\gamma t}\cos(\omega^* t + \delta)$$
+                <p>where \(A_0\) is the initial amplitude and \(\delta\) is the phase constant determined by initial conditions.</p>
+            </div>
+            
+            <div class="key-result">
+                <h4>Case 2: Critically Damped (\(\gamma = \omega_0\))</h4>
+                <p>The discriminant is zero, giving repeated real roots \(\lambda = -\gamma\):</p>
+                $$x(t) = (C_1 + C_2 t)e^{-\gamma t}$$
+                <p>The system returns to equilibrium as quickly as possible without oscillating.</p>
+            </div>
+            
+            <div class="key-result">
+                <h4>Case 3: Overdamped (\(\gamma > \omega_0\))</h4>
+                <p>The discriminant is positive, giving two distinct real roots:</p>
+                $$x(t) = C_1 e^{(-\gamma + \sqrt{\gamma^2 - \omega_0^2})t} + C_2 e^{(-\gamma - \sqrt{\gamma^2 - \omega_0^2})t}$$
+                <p>The system returns to equilibrium slowly without oscillating.</p>
+            </div>
+            
+            <div class="note">
+                <strong>Physical Interpretation:</strong> In a U-tube manometer, we typically observe underdamped oscillations where the liquid oscillates with decreasing amplitude. The logarithmic decrement method applies specifically to this underdamped regime.
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="log-dec">4. Logarithmic Decrement Method</h2>
+            
+            <h3>4.1 Amplitude Envelope</h3>
+            
+            <p>For an underdamped oscillator, the displacement is:</p>
+            
+            <div class="equation-block">
+                $$x(t) = A_0 e^{-\gamma t}\cos(\omega^* t + \delta)$$
+            </div>
+            
+            <p>The <strong>amplitude envelope</strong> is the exponentially decaying function:</p>
+            
+            <div class="equation-block">
+                $$A(t) = A_0 e^{-\gamma t}$$
+            </div>
+            
+            <p>This envelope describes how the maximum displacement decreases over time.</p>
+            
+            <h3>4.2 Successive Peak Amplitudes</h3>
+            
+            <p>Oscillation peaks occur when \(\cos(\omega^* t + \delta) = \pm 1\). Let's consider consecutive peaks at times \(t_n\) and \(t_{n+1}\).</p>
+            
+            <div class="derivation-step">
+                <p><strong>The period of oscillation is:</strong></p>
+                $$T^* = \frac{2\pi}{\omega^*}$$
+                <p>Therefore: \(t_{n+1} = t_n + T^*\)</p>
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Amplitudes at successive peaks:</strong></p>
+                $$A_n = A_0 e^{-\gamma t_n}$$
+                $$A_{n+1} = A_0 e^{-\gamma t_{n+1}} = A_0 e^{-\gamma(t_n + T^*)}$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Step 1:</strong> Take the ratio of successive amplitudes:</p>
+                $$\frac{A_n}{A_{n+1}} = \frac{A_0 e^{-\gamma t_n}}{A_0 e^{-\gamma(t_n + T^*)}}$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Step 2:</strong> Simplify using exponent rules:</p>
+                $$\frac{A_n}{A_{n+1}} = \frac{e^{-\gamma t_n}}{e^{-\gamma t_n} \cdot e^{-\gamma T^*}} = \frac{1}{e^{-\gamma T^*}} = e^{\gamma T^*}$$
+            </div>
+            
+            <div class="key-result">
+                <h4>Logarithmic Decrement Definition:</h4>
+                <p>The logarithmic decrement \(\Lambda\) is defined as the natural logarithm of the ratio of successive amplitudes:</p>
+                $$\Lambda = \ln\left(\frac{A_n}{A_{n+1}}\right) = \gamma T^*$$
+            </div>
+            
+            <h3>4.3 Extended Form for Multiple Oscillations</h3>
+            
+            <p>For improved accuracy, we can measure the first amplitude \(A_1\) and the amplitude \(A_{N+1}\) after \(N\) complete oscillations:</p>
+            
+            <div class="derivation-step">
+                <p><strong>After N oscillations:</strong></p>
+                $$\frac{A_1}{A_{N+1}} = e^{\gamma N T^*} = e^{N\Lambda}$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Taking the natural logarithm:</strong></p>
+                $$\ln\left(\frac{A_1}{A_{N+1}}\right) = N\Lambda$$
+            </div>
+            
+            <div class="key-result">
+                <h4>Logarithmic Decrement from Multiple Peaks:</h4>
+                $$\Lambda = \frac{1}{N}\ln\left(\frac{A_1}{A_{N+1}}\right)$$
+                <p>This averaging over multiple oscillations reduces random measurement errors.</p>
+            </div>
+            
+            <h3>4.4 Extracting Damping Parameters</h3>
+            
+            <div class="derivation-step">
+                <p><strong>From \(\Lambda = \gamma T^*\), we can find the damping coefficient:</strong></p>
+                $$\gamma = \frac{\Lambda}{T^*}$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>The damping ratio \(\zeta\) is defined as:</strong></p>
+                $$\zeta = \frac{\gamma}{\omega_0}$$
+                <p>This dimensionless parameter characterizes the relative strength of damping.</p>
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Relationship between \(\Lambda\) and \(\zeta\):</strong></p>
+                <p>Since \(\omega^* = \sqrt{\omega_0^2 - \gamma^2}\) and \(T^* = \frac{2\pi}{\omega^*}\):</p>
+                $$\Lambda = \gamma T^* = \gamma \cdot \frac{2\pi}{\sqrt{\omega_0^2 - \gamma^2}}$$
+                $$\Lambda = \frac{2\pi\gamma}{\omega_0\sqrt{1 - \gamma^2/\omega_0^2}} = \frac{2\pi\zeta}{\sqrt{1-\zeta^2}}$$
+            </div>
+            
+            <div class="key-result">
+                <h4>Damping Ratio from Logarithmic Decrement:</h4>
+                $$\zeta = \frac{\Lambda}{\sqrt{4\pi^2 + \Lambda^2}}$$
+                <p>For light damping (\(\zeta \ll 1\)), this simplifies to:</p>
+                $$\zeta \approx \frac{\Lambda}{2\pi}$$
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="utube">5. Application to U-Tube Manometer</h2>
+            
+            <h3>5.1 Physical System Description</h3>
+            
+            <p>A U-tube manometer consists of a transparent tube bent into a U-shape, partially filled with a liquid (typically mercury or water). When the liquid is disturbed from equilibrium, it oscillates due to:</p>
+            
+            <ul>
+                <li><strong>Restoring force:</strong> Gravity acting on the displaced liquid column</li>
+                <li><strong>Damping force:</strong> Viscous friction between the liquid and tube walls</li>
+            </ul>
+            
+            <h3>5.2 Equation of Motion for U-Tube</h3>
+            
+            <p>Let \(L\) be the total length of the liquid column in the tube, and \(x\) be the displacement from equilibrium (positive on one side, negative on the other).</p>
+            
+            <div class="derivation-step">
+                <p><strong>Restoring Force Analysis:</strong></p>
+                <p>When displaced by \(x\), one side rises by \(x\) and the other falls by \(x\), creating a height difference of \(2x\).</p>
+                <p>Pressure difference: \(\Delta P = \rho g (2x)\)</p>
+                <p>Restoring force: \(F = -\rho A g (2x)\)</p>
+                <p>where \(\rho\) is liquid density, \(A\) is tube cross-sectional area.</p>
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Mass of liquid column:</strong></p>
+                $$m = \rho A L$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Acceleration:</strong></p>
+                $$a = \frac{d^2x}{dt^2}$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Newton's Second Law (without damping):</strong></p>
+                $$\rho A L \frac{d^2x}{dt^2} = -2\rho A g x$$
+                $$\frac{d^2x}{dt^2} = -\frac{2g}{L}x$$
+            </div>
+            
+            <div class="key-result">
+                <h4>Natural Frequency of U-Tube:</h4>
+                $$\omega_0 = \sqrt{\frac{2g}{L}}$$
+                <p>This is the angular frequency for undamped oscillations.</p>
+            </div>
+            
+            <h3>5.3 Including Viscous Damping</h3>
+            
+            <p>Viscous damping force in a tube is described by the <strong>Hagen-Poiseuille equation</strong>:</p>
+            
+            <div class="equation-block">
+                $$F_{\text{damping}} = -\frac{8\pi\mu L}{A}\frac{dx}{dt}$$
+            </div>
+            
+            <p>where \(\mu\) is the dynamic viscosity of the liquid.</p>
+            
+            <div class="derivation-step">
+                <p><strong>Complete equation of motion:</strong></p>
+                $$\rho A L \frac{d^2x}{dt^2} + \frac{8\pi\mu L}{A}\frac{dx}{dt} + 2\rho A g x = 0$$
+            </div>
+            
+            <div class="derivation-step">
+                <p><strong>Dividing by \(\rho A L\):</strong></p>
+                $$\frac{d^2x}{dt^2} + \frac{8\pi\mu}{\rho A^2}\frac{dx}{dt} + \frac{2g}{L}x = 0$$
+            </div>
+            
+            <div class="key-result">
+                <h4>Damping Coefficient for U-Tube:</h4>
+                $$\gamma = \frac{4\pi\mu}{\rho A^2}$$
+                <p>For a circular tube with radius \(r\): \(A = \pi r^2\)</p>
+                $$\gamma = \frac{4\pi\mu}{\rho \pi^2 r^4} = \frac{4\mu}{\pi\rho r^4}$$
+            </div>
+            
+            <div class="key-result">
+                <h4>Theoretical Damping Ratio:</h4>
+                $$\zeta = \frac{\gamma}{\omega_0} = \frac{4\mu}{\pi\rho r^4} \cdot \sqrt{\frac{L}{2g}}$$
+                <p>Rearranging:</p>
+                $$\zeta = \frac{4\mu}{\pi\rho r^4}\sqrt{\frac{L}{2g}} = \frac{2\mu L}{\pi\rho r^4\omega_0}$$
+            </div>
+            
+            <div class="note">
+                <strong>Alternative Form:</strong> Since \(\omega_0 = \sqrt{2g/L}\), we can also write:
+                $$\zeta = \frac{2\rho r^2 \omega_0}{\mu L}$$
+                This form emphasizes how damping decreases with increased viscosity and increases with tube radius.
+            </div>
+            
+            <h3>5.4 Experimental vs. Theoretical Comparison</h3>
+            
+            <p>The logarithmic decrement method allows us to experimentally determine \(\zeta\) from measured oscillation data. Comparing this with the theoretical prediction provides:</p>
+            
+            <ul>
+                <li>Validation of the viscous damping model</li>
+                <li>Estimation of effective viscosity at experimental conditions</li>
+                <li>Detection of additional damping mechanisms (air resistance, surface tension)</li>
+                <li>Assessment of measurement accuracy</li>
+            </ul>
+            
+            <div class="section-divider"></div>
+            
+            <h2 id="experiment">6. Experimental Procedure</h2>
+            
+            <h3>6.1 Equipment Setup</h3>
+            
+            <div class="diagram">
+                <img src="/mnt/user-data/uploads/Screenshot_2026-01-13_083248.png" alt="U-Tube Manometer Setup" style="max-width: 600px;">
+                <p><em>Figure: Gas cylinder connected to U-tube manometer containing mercury</em></p>
+            </div>
+            
+            <p><strong>Required Equipment:</strong></p>
+            <ul>
+                <li>U-tube manometer with known dimensions (tube radius \(r\), total liquid length \(L\))</li>
+                <li>Mercury or colored water as the working fluid</li>
+                <li>Measuring scale (ruler) with millimeter precision</li>
+                <li>Stopwatch or video recording device for timing</li>
+                <li>Optional: Data logger with pressure sensor or position sensor</li>
+            </ul>
+            
+            <h3>6.2 Data Collection Steps</h3>
+            
+            <ol>
+                <li><strong>Initial Disturbance:</strong> Create an initial displacement by gently blowing into one arm of the manometer or using a gas cylinder valve to change pressure, then release to allow free oscillation.</li>
+                
+                <li><strong>Record Oscillations:</strong> 
+                    <ul>
+                        <li>Use a ruler to measure the height difference (amplitude) at each peak</li>
+                        <li>Record the time at which each peak occurs</li>
+                        <li>Continue for at least 5-10 complete oscillations</li>
+                        <li>Alternatively, use video recording and analyze frame-by-frame</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Measure System Parameters:</strong>
+                    <ul>
+                        <li>Tube internal radius: \(r\)</li>
+                        <li>Total liquid column length: \(L\)</li>
+                        <li>Liquid density: \(\rho\) (from tables or measurement)</li>
+                        <li>Liquid viscosity: \(\mu\) (from tables, temperature-dependent)</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>6.3 Data Analysis Workflow</h3>
+            
+            <div class="key-result">
+                <h4>Analysis Steps:</h4>
+                <ol>
+                    <li><strong>Calculate Period:</strong> \(T^* = \frac{t_{n+1} - t_n}{\Delta n}\) (average over multiple periods)</li>
+                    <li><strong>Calculate Logarithmic Decrement:</strong> \(\Lambda = \frac{1}{N}\ln(A_1/A_{N+1})\)</li>
+                    <li><strong>Find Damping Coefficient:</strong> \(\gamma = \Lambda/T^*\)</li>
+                    <li><strong>Calculate Natural Frequency:</strong> \(\omega_0 = \sqrt{2g/L}\)</li>
+                    <li><strong>Determine Experimental Damping Ratio:</strong> \(\zeta_{\exp} = \gamma/\omega_0\)</li>
+                    <li><strong>Calculate Theoretical Damping Ratio:</strong> \(\zeta_{\text{theory}} = \frac{2\rho r^2 \omega_0}{\mu L}\)</li>
+                    <li><strong>Compare Results:</strong> Analyze percentage difference and possible sources of error</li>
+                </ol>
+            </div>
+            
+            <h3>6.4 Sources of Experimental Error</h3>
+            
+            <ul>
+                <li><strong>Measurement precision:</strong> Limited ruler resolution affects amplitude measurements</li>
+                <li><strong>Parallax error:</strong> Viewing angle affects height readings</li>
+                <li><strong>Surface tension:</strong> Creates additional restoring force not accounted for</li>
+                <li><strong>Air resistance:</strong> Provides extra damping beyond viscous friction</li>
+                <li><strong>Temperature variations:</strong> Viscosity is temperature-dependent</li>
+                <li><strong>Non-uniform tube diameter:</strong> Affects flow characteristics</li>
+                <li><strong>End effects:</strong> Flow disturbances at tube bends</li>
+            </ul>
+            
+            <div class="note">
+                <strong>Improvement Strategies:</strong>
+                <ul>
+                    <li>Use video recording with high frame rate for better temporal resolution</li>
+                    <li>Perform multiple trials and average results</li>
+                    <li>Control temperature carefully and measure viscosity at experimental conditions</li>
+                    <li>Use longer observation times to minimize relative timing errors</li>
+                    <li>Consider automated detection algorithms for peak identification</li>
+                </ul>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <h2>7. Interactive Experimental Tool</h2>
+            
+            <p>Use the tool below to input your experimental data, visualize the damped oscillation, and calculate all relevant damping parameters. The tool will automatically fit an exponential decay curve to your measurements and compare experimental results with theoretical predictions.</p>
+            
+        </div>
+        
+        <div class="content">
+            <!-- Data Entry Panel -->
+            <div class="panel">
+                <h2>📊 Data Collection</h2>
+                <div class="input-group">
+                    <label>Peak Number (n):</label>
+                    <input type="number" id="peakNumber" value="1" min="1">
+                </div>
+                <div class="input-group">
+                    <label>Amplitude A<sub>n</sub> (cm):</label>
+                    <input type="number" id="amplitude" step="0.1" placeholder="e.g., 12.5">
+                </div>
+                <div class="input-group">
+                    <label>Time t<sub>n</sub> (s):</label>
+                    <input type="number" id="time" step="0.01" placeholder="e.g., 1.25">
+                </div>
+                <button class="btn" onclick="addDataPoint()">➕ Add Data Point</button>
+                <button class="btn btn-secondary" onclick="clearData()">🗑️ Clear All Data</button>
+                
+                <div style="margin-top: 30px; overflow-x: auto;">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Peak (n)</th>
+                                <th>Amplitude (cm)</th>
+                                <th>Time (s)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- System Parameters Panel -->
+            <div class="panel">
+                <h2>⚙️ System Parameters</h2>
+                <div class="input-group">
+                    <label>Total Liquid Length L (m):</label>
+                    <input type="number" id="liquidLength" value="0.5" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Tube Radius r (m):</label>
+                    <input type="number" id="tubeRadius" value="0.005" step="0.0001">
+                </div>
+                <div class="input-group">
+                    <label>Liquid Density ρ (kg/m³):</label>
+                    <input type="number" id="density" value="13534" step="1">
+                    <small style="color: #666;">Mercury: 13534, Water: 1000</small>
+                </div>
+                <div class="input-group">
+                    <label>Liquid Viscosity μ (Pa·s):</label>
+                    <input type="number" id="viscosity" value="0.001526" step="0.0001">
+                    <small style="color: #666;">Mercury: 0.001526, Water: 0.001002</small>
+                </div>
+                <div class="input-group">
+                    <label>Gravity g (m/s²):</label>
+                    <input type="number" id="gravity" value="9.81" step="0.01">
+                </div>
+                
+                <button class="btn btn-success" onclick="calculateResults()">🧮 Calculate Damping Parameters</button>
+            </div>
+            
+            <!-- Results Panel -->
+            <div class="panel full-width">
+                <h2>📈 Analysis Results</h2>
+                <div id="plotContainer"></div>
+                
+                <div class="results" id="resultsPanel" style="display: none;">
+                    <h3>Experimental Results:</h3>
+                    <div class="result-item">
+                        <span class="result-label">Average Period T* (s):</span>
+                        <span class="result-value" id="avgPeriod">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Damped Angular Frequency ω* (rad/s):</span>
+                        <span class="result-value" id="dampedFreq">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Logarithmic Decrement Λ:</span>
+                        <span class="result-value" id="logDecrement">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Damping Coefficient γ (s⁻¹):</span>
+                        <span class="result-value" id="dampingCoeff">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Natural Frequency ω₀ (rad/s):</span>
+                        <span class="result-value" id="naturalFreq">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Damping Ratio ζ (experimental):</span>
+                        <span class="result-value" id="dampingRatio">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Damping Ratio ζ (theoretical):</span>
+                        <span class="result-value" id="dampingRatioTheory">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Percent Difference:</span>
+                        <span class="result-value" id="percentDiff">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Damping Classification:</span>
+                        <span class="result-value" id="dampingClass">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Quality Factor Q:</span>
+                        <span class="result-value" id="qualityFactor">-</span>
+                    </div>
+                </div>
+                
+                <div class="theory-panel">
+                    <h3>📚 Summary of Key Equations Used</h3>
+                    <div class="equation-block">
+                        <strong>Logarithmic Decrement:</strong> \(\Lambda = \frac{1}{N}\ln\left(\frac{A_1}{A_{N+1}}\right)\)
+                    </div>
+                    <div class="equation-block">
+                        <strong>Damping Coefficient:</strong> \(\gamma = \frac{\Lambda}{T^*}\)
+                    </div>
+                    <div class="equation-block">
+                        <strong>Natural Frequency:</strong> \(\omega_0 = \sqrt{\frac{2g}{L}}\)
+                    </div>
+                    <div class="equation-block">
+                        <strong>Damping Ratio (Experimental):</strong> \(\zeta_{\exp} = \frac{\gamma}{\omega_0}\)
+                    </div>
+                    <div class="equation-block">
+                        <strong>Damping Ratio (Theoretical):</strong> \(\zeta_{\text{theory}} = \frac{2\rho r^2 \omega_0}{\mu L}\)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let dataPoints = [];
+
+        function addDataPoint() {
+            const peakNumber = parseInt(document.getElementById('peakNumber').value);
+            const amplitude = parseFloat(document.getElementById('amplitude').value);
+            const time = parseFloat(document.getElementById('time').value);
+
+            if (isNaN(amplitude) || isNaN(time)) {
+                alert('Please enter valid amplitude and time values');
+                return;
+            }
+
+            dataPoints.push({ n: peakNumber, A: amplitude, t: time });
+            dataPoints.sort((a, b) => a.n - b.n);
+
+            updateTable();
+            updatePlot();
+
+            // Auto-increment peak number
+            document.getElementById('peakNumber').value = peakNumber + 1;
+            document.getElementById('amplitude').value = '';
+            document.getElementById('time').value = '';
+        }
+
+        function updateTable() {
+            const tbody = document.getElementById('dataBody');
+            tbody.innerHTML = '';
+
+            dataPoints.forEach((point, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${point.n}</td>
+                    <td>${point.A.toFixed(2)}</td>
+                    <td>${point.t.toFixed(3)}</td>
+                    <td><button class="btn" style="padding: 5px 10px; width: auto; margin-top: 0;" onclick="removePoint(${index})">❌</button></td>
+                `;
+            });
+        }
+
+        function removePoint(index) {
+            dataPoints.splice(index, 1);
+            updateTable();
+            updatePlot();
+        }
+
+        function clearData() {
+            if (confirm('Clear all data points?')) {
+                dataPoints = [];
+                updateTable();
+                updatePlot();
+                document.getElementById('resultsPanel').style.display = 'none';
+            }
+        }
+
+        function updatePlot() {
+            if (dataPoints.length === 0) {
+                document.getElementById('plotContainer').innerHTML = '<p style="text-align: center; padding: 50px; color: #999;">No data to display. Add measurements to see the plot.</p>';
+                return;
+            }
+
+            const times = dataPoints.map(p => p.t);
+            const amplitudes = dataPoints.map(p => p.A);
+
+            const trace1 = {
+                x: times,
+                y: amplitudes,
+                mode: 'markers+lines',
+                name: 'Measured Peaks',
+                marker: {
+                    size: 12,
+                    color: '#667eea',
+                    symbol: 'circle'
+                },
+                line: {
+                    color: '#667eea',
+                    width: 2,
+                    dash: 'dot'
+                }
+            };
+
+            const layout = {
+                title: {
+                    text: 'Amplitude Decay Over Time',
+                    font: { size: 18, color: '#333' }
+                },
+                xaxis: { 
+                    title: 'Time (s)',
+                    gridcolor: '#e0e0e0'
+                },
+                yaxis: { 
+                    title: 'Amplitude (cm)',
+                    gridcolor: '#e0e0e0'
+                },
+                showlegend: true,
+                hovermode: 'closest',
+                plot_bgcolor: '#fafafa',
+                paper_bgcolor: '#f8f9fa'
+            };
+
+            Plotly.newPlot('plotContainer', [trace1], layout);
+        }
+
+        function calculateResults() {
+            if (dataPoints.length < 2) {
+                alert('Need at least 2 data points for analysis');
+                return;
+            }
+
+            // Get system parameters
+            const L = parseFloat(document.getElementById('liquidLength').value);
+            const r = parseFloat(document.getElementById('tubeRadius').value);
+            const rho = parseFloat(document.getElementById('density').value);
+            const mu = parseFloat(document.getElementById('viscosity').value);
+            const g = parseFloat(document.getElementById('gravity').value);
+
+            // Calculate periods between consecutive peaks
+            const periods = [];
+            for (let i = 1; i < dataPoints.length; i++) {
+                const deltaT = dataPoints[i].t - dataPoints[i-1].t;
+                const deltaN = dataPoints[i].n - dataPoints[i-1].n;
+                periods.push(deltaT / deltaN);
+            }
+            const avgPeriod = periods.reduce((a, b) => a + b, 0) / periods.length;
+
+            // Calculate logarithmic decrement using first and last amplitude
+            const A1 = dataPoints[0].A;
+            const AN = dataPoints[dataPoints.length - 1].A;
+            const N = dataPoints[dataPoints.length - 1].n - dataPoints[0].n;
+            const lambda = (1 / N) * Math.log(A1 / AN);
+
+            // Calculate damping coefficient
+            const gamma = lambda / avgPeriod;
+
+            // Calculate natural frequency
+            const omega0 = Math.sqrt(2 * g / L);
+
+            // Calculate damped frequency
+            const omegaStar = 2 * Math.PI / avgPeriod;
+
+            // Calculate experimental damping ratio
+            const zetaExp = gamma / omega0;
+
+            // Calculate theoretical damping ratio
+            const zetaTheory = (2 * rho * r * r * omega0) / (mu * L);
+
+            // Calculate percent difference
+            const percentDiff = Math.abs((zetaExp - zetaTheory) / zetaTheory * 100);
+
+            // Calculate quality factor
+            const Q = 1 / (2 * zetaExp);
+
+            // Classify damping
+            let dampingClass;
+            if (zetaExp < 0.1) dampingClass = 'Lightly Damped (ζ < 0.1)';
+            else if (zetaExp < 1) dampingClass = 'Underdamped (ζ < 1)';
+            else if (Math.abs(zetaExp - 1) < 0.01) dampingClass = 'Critically Damped (ζ ≈ 1)';
+            else dampingClass = 'Overdamped (ζ > 1)';
+
+            // Display results
+            document.getElementById('avgPeriod').textContent = avgPeriod.toFixed(4);
+            document.getElementById('dampedFreq').textContent = omegaStar.toFixed(4);
+            document.getElementById('logDecrement').textContent = lambda.toFixed(4);
+            document.getElementById('dampingCoeff').textContent = gamma.toFixed(4);
+            document.getElementById('naturalFreq').textContent = omega0.toFixed(4);
+            document.getElementById('dampingRatio').textContent = zetaExp.toFixed(4);
+            document.getElementById('dampingRatioTheory').textContent = zetaTheory.toFixed(4);
+            document.getElementById('percentDiff').textContent = percentDiff.toFixed(2) + '%';
+            document.getElementById('dampingClass').textContent = dampingClass;
+            document.getElementById('qualityFactor').textContent = Q.toFixed(2);
+
+            document.getElementById('resultsPanel').style.display = 'block';
+
+            // Add fitted exponential curve to plot
+            addFittedCurve(A1, gamma, omegaStar);
+        }
+
+        function addFittedCurve(A0, gamma, omega) {
+            const times = dataPoints.map(p => p.t);
+            const amplitudes = dataPoints.map(p => p.A);
+
+            // Generate fitted curve
+            const tMin = Math.min(...times);
+            const tMax = Math.max(...times);
+            const fitTimes = [];
+            const fitAmps = [];
+            const steps = 200;
+            
+            for (let i = 0; i <= steps; i++) {
+                const t = tMin + (tMax - tMin) * i / steps;
+                fitTimes.push(t);
+                fitAmps.push(A0 * Math.exp(-gamma * (t - tMin)));
+            }
+
+            const trace1 = {
+                x: times,
+                y: amplitudes,
+                mode: 'markers',
+                name: 'Measured Peaks',
+                marker: {
+                    size: 12,
+                    color: '#667eea',
+                    symbol: 'circle',
+                    line: {
+                        color: '#fff',
+                        width: 2
+                    }
+                }
+            };
+
+            const trace2 = {
+                x: fitTimes,
+                y: fitAmps,
+                mode: 'lines',
+                name: 'Exponential Envelope: A₀e⁻ᵞᵗ',
+                line: {
+                    color: '#f5576c',
+                    width: 3
+                }
+            };
+
+            const layout = {
+                title: {
+                    text: 'Amplitude Decay with Exponential Fit',
+                    font: { size: 18, color: '#333' }
+                },
+                xaxis: { 
+                    title: 'Time (s)',
+                    gridcolor: '#e0e0e0'
+                },
+                yaxis: { 
+                    title: 'Amplitude (cm)',
+                    gridcolor: '#e0e0e0'
+                },
+                showlegend: true,
+                hovermode: 'closest',
+                plot_bgcolor: '#fafafa',
+                paper_bgcolor: '#f8f9fa'
+            };
+
+            Plotly.newPlot('plotContainer', [trace1, trace2], layout);
+        }
+
+        // Initialize with placeholder
+        updatePlot();
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
